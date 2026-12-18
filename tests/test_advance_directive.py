@@ -141,3 +141,26 @@ def test_today_date_format():
     today = _dt.date.today().isoformat()
     assert len(today) == 10
     assert today.count("-") == 2
+
+
+def test_parse_date_valid():
+    assert cli.parse_date("2026-12-18") == "2026-12-18"
+    assert cli.parse_date("2026-01-01") == "2026-01-01"
+
+
+def test_parse_date_invalid():
+    with pytest.raises(ValueError):
+        cli.parse_date("not-a-date")
+    with pytest.raises(ValueError):
+        cli.parse_date("2026-13-01")
+    with pytest.raises(ValueError):
+        cli.parse_date("12-18-2026")
+
+
+def test_main_invalid_date_returns_error(capsys):
+    argv = ["--name", "Jane Doe", "--state", "Indiana", "--proxy-name", "John Doe",
+            "--date", "not-a-date"]
+    with mock.patch("sys.argv", ["advance_directive_cli.py"] + argv):
+        assert cli.main(argv) == 2
+    captured = capsys.readouterr()
+    assert "YYYY-MM-DD" in captured.err

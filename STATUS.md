@@ -5,17 +5,17 @@
 A local-first Python CLI (`advance_directive_cli.py`) that drafts a basic advance directive / healthcare proxy statement as a local Markdown file. Education only -- not legal advice.
 
 Contents:
-- `advance_directive_cli.py` -- CLI module (argparse, interactive mode, Markdown generation, state-specific note placeholders)
-- `tests/test_advance_directive.py` -- 11 pytest tests, run offline with no external dependencies
+- `advance_directive_cli.py` -- CLI module (argparse, interactive mode, Markdown generation, state-specific note placeholders, date validation)
+- `tests/test_advance_directive.py` -- 14 pytest tests, run offline with no external dependencies
 - `README.md` -- usage guide with copy-paste commands, example output, disclaimer, credit
 - `LICENSE` -- MIT License, Copyright (c) 2026 Asdale Dynamics, LLC
-- `.gitignore` -- caches and generated `.md` outputs excluded (README.md and LICENSE kept)
+- `.gitignore` -- caches and generated `.md` outputs excluded (README.md, LICENSE, idea.md, STATUS.md kept)
 - `idea.md` -- Step 0 quality-gate idea record (VERDICT: BUILD)
 - `STATUS.md` -- this file
 
 ## How to run
 
-Interactive:
+Interactive (recommended for first-timers):
 
 ```bash
 python3 advance_directive_cli.py --interactive --output my_directive.md
@@ -41,8 +41,9 @@ python3 advance_directive_cli.py \
 
 ## Verification results
 
-- `python3 -m pytest` -- 11 passed, 0 failed (offline, standard library only)
-- End-to-end non-interactive run produced `sample_directive.md` with correct sections: declarant, proxy appointment, medical wishes (Yes/No flags), Indiana state-specific note, signature block, next steps, education-only disclaimer, and Asdale Dynamics, LLC copyright.
+- `python3 -m pytest` -- 14 passed, 0 failed (offline, standard library only)
+- End-to-end non-interactive run produced correct Markdown output: declarant, proxy appointment (primary + alternate), medical wishes (Yes/No flags), additional wishes, Indiana state-specific note, signature block, next steps, education-only disclaimer, Asdale Dynamics, LLC copyright.
+- Date validation works: invalid `--date` values return exit code 2 with a clear error message.
 - No external dependencies, no network access, no secrets, API keys, or personal data in any file.
 - No `.github/workflows` files present.
 

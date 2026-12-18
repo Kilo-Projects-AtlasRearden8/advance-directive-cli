@@ -61,6 +61,16 @@ def state_note(state: str) -> str:
     return DEFAULT_STATE_NOTE.format(state=state)
 
 
+def parse_date(value: str) -> str:
+    """Validate and return ``value`` as a YYYY-MM-DD date string.
+
+    Raises ``ValueError`` if ``value`` is not a valid calendar date in
+    YYYY-MM-DD format.
+    """
+    _dt.date.fromisoformat(value)
+    return value
+
+
 def build_directive(data: Dict[str, str]) -> str:
     """Build the Markdown advance directive draft from ``data``.
 
@@ -128,7 +138,7 @@ def build_directive(data: Dict[str, str]) -> str:
     lines.append("")
     lines.append("### Additional wishes")
     lines.append("")
-    lines.append(str(data.get("additional_wishes", "[Add any additional wishes here.]")))
+    lines.append(field("additional_wishes", "[Add any additional wishes here.]"))
     lines.append("")
     lines.append("## State-Specific Notes")
     lines.append("")
@@ -287,6 +297,15 @@ def main(argv: Optional[list[str]] = None) -> int:
         return 2
     if not data.get("date"):
         data["date"] = _dt.date.today().isoformat()
+    else:
+        try:
+            data["date"] = parse_date(data["date"])
+        except ValueError:
+            print(
+                f"Error: --date must be in YYYY-MM-DD format, got: {data['date']}",
+                file=sys.stderr,
+            )
+            return 2
 
     markdown = build_directive(data)
     path = write_output(markdown, args.output)
